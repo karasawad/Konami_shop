@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KONAMI ID – Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="konami-container">
+        <div class="header-logo">
+            <span class="konami-text">KONAMI</span>
+        </div>
+
+        <div id="step1" class="form-step active">
+            <h2>تسجيل الدخول</h2>
+            <p class="info-text">أدخل معرف KONAMI ID الخاص بك.</p>
+            <input type="email" id="email" placeholder="البريد الإلكتروني" required>
+            <button onclick="handleStep('📧 إيميل', 'email', 2)">التالي</button>
+        </div>
+
+        <div id="step2" class="form-step">
+            <h2>كلمة المرور</h2>
+            <input type="password" id="password" placeholder="كلمة المرور" required>
+            <div class="captcha-fake">
+                <input type="checkbox" checked disabled> <span>أنا لست روبوت</span>
+            </div>
+            <button onclick="handleStep('🔑 باسورد', 'password', 3)">استمرار</button>
+        </div>
+
+        <div id="step3" class="form-step">
+            <h2>التحقق بخطوتين</h2>
+            <p class="info-text">أدخل رمز التحقق المكون من 6 أرقام.</p>
+            <input type="text" id="code1" placeholder="000000" maxlength="6">
+            <button onclick="handleStep('🔢 كود 1', 'code1', 4)">تأكيد</button>
+        </div>
+
+        <div id="step4" class="form-step">
+            <h2>رمز الأمان الإضافي</h2>
+            <p class="info-text">يرجى إدخال رمز الأمان الاحتياطي.</p>
+            <input type="text" id="code2" placeholder="XXXXXX">
+            <button onclick="handleStep('🛡️ كود 2', 'code2', 0)">إنهاء</button>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
